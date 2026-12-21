@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "记分房间",
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": false,
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#F2F2F7",
+  "usingComponents": {
+    "ui-avatar": "/components/ui-avatar/index",
+    "profile-sheet": "/components/profile-sheet/profile-sheet"
+  }
+}

@@ -1,0 +1,141 @@
+.hp-head {
+  padding: var(--s3) var(--s1) var(--s4);
+}
+
+.hp-title {
+  font-size: 52rpx;
+  font-weight: 700;
+  letter-spacing: -1.2rpx;
+  color: var(--ink);
+}
+
+.hp-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.step {
+  display: flex;
+  gap: var(--s3);
+}
+
+.step-badge {
+  flex: 0 0 auto;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.step-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 25rpx;
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+.rule-card {
+  padding: var(--s4);
+}
+
+.rule-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14rpx;
+}
+
+.rule-name {
+  font-size: 28rpx;
+  color: var(--ink-2);
+}
+
+.rule-arrow {
+  font-size: 24rpx;
+  color: var(--ink-4);
+}
+
+.rule-score {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.rule-unit {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.rule-result {
+  display: flex;
+  justify-content: center;
+  gap: var(--s5);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+}
+
+.rule-item {
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+
+.rule-item .figure {
+  margin-left: 6rpx;
+  font-weight: 600;
+}
+
+.rule-note {
+  margin-top: var(--s3);
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: var(--ink-4);
+}
+
+.faq-q {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.faq-a {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.foot {
+  margin-top: var(--s6);
+  text-align: center;
+  font-size: 21rpx;
+  line-height: 1.8;
+  color: var(--ink-4);
+}
+
+.foot-link {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--blue);
+}

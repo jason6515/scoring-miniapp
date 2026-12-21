@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "profile-sheet": "/components/profile-sheet/profile-sheet",
+    "ui-avatar": "/components/ui-avatar/index"
+  }
+}

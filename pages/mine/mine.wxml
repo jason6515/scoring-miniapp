@@ -1,0 +1,65 @@
+<view class="page-wrap tab-page mine-page">
+  <view class="me" bindtap="onEditProfile" hover-class="me-hover">
+    <ui-avatar size="128" name="{{nickName}}" url="{{avatarUrl}}" />
+    <view class="me-info">
+      <text class="me-name">{{nickName}}</text>
+      <text class="me-sub">{{hasProfile ? '点击修改头像与昵称' : '点击设置头像与昵称'}}</text>
+    </view>
+    <view class="chev"></view>
+  </view>
+
+  <view class="card stats">
+    <view class="stat">
+      <text class="stat-num figure">{{stats.total}}</text>
+      <text class="stat-lbl">参与房间</text>
+    </view>
+    <view class="stat-sep"></view>
+    <view class="stat">
+      <text class="stat-num figure">{{stats.live}}</text>
+      <text class="stat-lbl">进行中</text>
+    </view>
+    <view class="stat-sep"></view>
+    <view class="stat">
+      <text class="stat-num figure">{{stats.closed}}</text>
+      <text class="stat-lbl">已结束</text>
+    </view>
+  </view>
+
+  <view class="sec-title"><text>设置</text></view>
+
+  <view class="ledger">
+    <view class="ledger-row menu-row" bindtap="onGoRooms" hover-class="ledger-hover">
+      <text class="menu-label">我参与的房间</text>
+      <text class="menu-value figure">{{stats.total}}</text>
+      <view class="chev"></view>
+    </view>
+
+    <view class="ledger-row menu-row" bindtap="onGoHelp" hover-class="ledger-hover">
+      <text class="menu-label">使用说明</text>
+      <view class="chev"></view>
+    </view>
+
+    <view class="ledger-row menu-row" bindtap="onGoPrivacy" hover-class="ledger-hover">
+      <text class="menu-label">隐私政策与免责声明</text>
+      <view class="chev"></view>
+    </view>
+
+    <view class="ledger-row menu-row">
+      <text class="menu-label">帮助与反馈</text>
+      <view class="chev"></view>
+      <button class="menu-tap" open-type="contact"></button>
+    </view>
+  </view>
+
+  <view class="about">
+    <text class="about-ver figure">记分本 v{{version}}</text>
+    <text class="about-tip">分数无现金价值，仅作记录。不提供任何资金流转、代收、分账与结算。</text>
+  </view>
+</view>
+
+<profile-sheet
+  show="{{profileShow}}"
+  confirm-text="保存"
+  bind:close="onProfileClose"
+  bind:saved="onProfileSaved"
+/>

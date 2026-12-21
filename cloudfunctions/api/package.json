@@ -1,0 +1,9 @@
+{
+  "name": "api",
+  "version": "2.0.0",
+  "description": "记分本业务云函数（创建/加入/记分/结束/导出/自检）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

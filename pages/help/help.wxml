@@ -1,0 +1,45 @@
+<view class="page-wrap">
+  <view class="hp-head">
+    <view class="hp-title">怎么用</view>
+    <view class="hp-sub">扫码进房 · 点头像记分 · 随时导出</view>
+  </view>
+
+  <view class="ledger">
+    <view class="ledger-row step" wx:for="{{steps}}" wx:key="n">
+      <text class="step-badge figure">{{item.n}}</text>
+      <view class="step-body">
+        <text class="step-title">{{item.title}}</text>
+        <text class="step-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="sec-title"><text>分数怎么算</text></view>
+  <view class="card rule-card">
+    <view class="rule-row">
+      <text class="rule-name">甲</text>
+      <text class="rule-arrow">→</text>
+      <text class="rule-name">乙</text>
+      <text class="rule-score figure">100</text>
+      <text class="rule-unit">分</text>
+    </view>
+    <view class="rule-result">
+      <text class="rule-item">甲 <text class="score-neg figure">−100</text></text>
+      <text class="rule-item">乙 <text class="score-pos figure">+100</text></text>
+    </view>
+    <view class="rule-note">转出人减去该值，接收人加上该值。所有人初始为 0 分。</view>
+  </view>
+
+  <view class="sec-title"><text>常见问题</text></view>
+  <view class="ledger">
+    <view class="ledger-row" wx:for="{{faqs}}" wx:key="q">
+      <text class="faq-q">{{item.q}}</text>
+      <text class="faq-a">{{item.a}}</text>
+    </view>
+  </view>
+
+  <view class="foot">
+    <text>不提供任何资金流转、代收、分账或结算功能</text>
+    <view class="foot-link" bindtap="onGoPrivacy">隐私政策与免责声明</view>
+  </view>
+</view>

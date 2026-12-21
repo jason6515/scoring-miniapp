@@ -1,0 +1,4 @@
+<view class="ua" style="width:{{size}}rpx;height:{{size}}rpx;background:{{url ? '#F2F2F7' : bg}}">
+  <image wx:if="{{url}}" class="ua-img" src="{{url}}" mode="aspectFill" />
+  <text wx:else class="ua-text" style="font-size:{{fontSize}}rpx">{{initial}}</text>
+</view>

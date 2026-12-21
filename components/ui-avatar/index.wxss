@@ -1,0 +1,21 @@
+.ua {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.ua-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+}
+
+.ua-text {
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+}

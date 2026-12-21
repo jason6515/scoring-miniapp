@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "导出记录",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "ui-avatar": "/components/ui-avatar/index"
+  }
+}

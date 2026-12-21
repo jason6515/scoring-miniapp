@@ -1,0 +1,327 @@
+<view class="nav" style="padding-top: {{statusBar}}px">
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onTapBack" hover-class="nav-dim">
+      <view class="nav-back-ic"></view>
+    </view>
+    <text class="nav-title">记分房间</text>
+  </view>
+</view>
+
+<view class="shell" style="padding-top: {{navHeight}}px">
+  <view wx:if="{{loading}}" class="state shell-state">
+    <view class="spinner"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state shell-state">
+    <text class="state-title">无法进入房间</text>
+    <text>{{error}}</text>
+    <button class="btn btn-quiet retry-btn" bindtap="onBackHome">返回首页</button>
+  </view>
+
+  <block wx:else>
+    <view class="room-page">
+      <!-- 上：信息区，固定不动 -->
+      <view class="room-head">
+        <view class="rhead">
+          <view class="rhead-top">
+            <text class="rhead-name">{{room.roomName}}</text>
+            <view class="rhead-more" bindtap="onOpenSettings" hover-class="tap-dim">设置</view>
+          </view>
+          <view class="rhead-meta">
+            <view class="chip {{room.statusClass}}">
+              <view class="chip-dot"></view>
+              <text>{{room.statusText}}</text>
+            </view>
+            <text class="dot">·</text>
+            <text class="figure">{{room.roomNo}}</text>
+            <text class="dot">·</text>
+            <text>{{room.memberCount}} 人</text>
+          </view>
+        </view>
+
+        <scroll-view class="members" scroll-x>
+          <view class="members-row">
+            <view
+              class="member"
+              wx:for="{{members}}"
+              wx:key="openid"
+              data-openid="{{item.openid}}"
+              bindtap="onTapMember"
+              hover-class="tap-dim"
+            >
+              <ui-avatar class="member-av" size="88" name="{{item.nickName}}" url="{{item.avatarUrl}}" />
+              <text class="member-name">{{item.nickName}}</text>
+              <text class="member-score figure {{item.scoreClass}}">{{item.scoreText}}</text>
+            </view>
+
+            <view class="member" bindtap="onTapInvite" hover-class="tap-dim">
+              <view class="member-add">＋</view>
+              <text class="member-name">邀请</text>
+              <text class="member-score member-add-sub">好友</text>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view wx:if="{{isClosed}}" class="hint">房间已结束，仅可查看与导出</view>
+        <view wx:elif="{{!canOperate}}" class="hint">你不在成员列表中，仅可查看</view>
+      </view>
+
+      <!-- 下：流水区，独立上下滚动 -->
+      <scroll-view
+        class="stream"
+        scroll-y
+        scroll-into-view="{{scrollIntoView}}"
+        refresher-enabled
+        refresher-triggered="{{refreshing}}"
+        bindrefresherrefresh="onRefresh"
+      >
+        <view class="stream-inner">
+          <view class="stream-top">
+            <view wx:if="{{hasMore}}" class="load-earlier" bindtap="onLoadEarlier">
+              {{logsLoading ? '加载中…' : '查看更早'}}
+            </view>
+            <view wx:else class="stream-start">{{room.createTimeText}} 创建</view>
+          </view>
+
+          <view
+            class="msg {{item.isMe ? 'msg-me' : ''}}"
+            id="msg-{{index}}"
+            wx:for="{{logs}}"
+            wx:key="_id"
+          >
+            <ui-avatar class="msg-av" size="64" name="{{item.fromName}}" url="{{item.fromAvatar}}" />
+
+            <view class="msg-body">
+              <view class="msg-meta">
+                <text class="msg-name">{{item.fromName}}</text>
+                <text class="msg-time">{{item.timeText}}</text>
+              </view>
+
+              <view class="bubble">
+                <view class="bub-line">
+                  <text class="bub-who">转给 {{item.toName}}</text>
+                  <text class="bub-score figure">{{item.score}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view wx:if="{{!logs.length && !logsLoading}}" class="stream-empty">
+            还没有记录{{canOperate ? '，点对方头像开始' : ''}}
+          </view>
+          <view wx:if="{{logs.length}}" class="stream-end">已到最新</view>
+        </view>
+      </scroll-view>
+
+      <view class="composer">
+        <view class="composer-tool" bindtap="onTapInvite" hover-class="tap-dim">邀请</view>
+
+        <view wx:if="{{canOperate}}" class="composer-field" bindtap="onOpenSheet" hover-class="tap-dim">
+          点对方头像，输入分数
+        </view>
+        <view wx:elif="{{isClosed}}" class="composer-field" bindtap="onTapExport" hover-class="tap-dim">
+          房间已结束 · 导出记录
+        </view>
+        <view wx:else class="composer-field" bindtap="onTapExport" hover-class="tap-dim">仅可查看</view>
+
+        <view wx:if="{{canOperate}}" class="composer-send" bindtap="onOpenSheet" hover-class="tap-dim">＋</view>
+        <view wx:else class="composer-tool" bindtap="onTapExport" hover-class="tap-dim">导出</view>
+      </view>
+    </view>
+  </block>
+</view>
+
+<profile-sheet
+  show="{{profileShow}}"
+  confirm-text="保存"
+  bind:close="onProfileClose"
+  bind:saved="onProfileSaved"
+/>
+
+<view wx:if="{{sheetShow}}">
+  <view class="mask" bindtap="onCloseSheet"></view>
+  <view class="dialog" style="top: calc(50% - {{kbShift}}px)">
+    <view class="sheet-head">
+      <text class="sheet-title">{{toName ? '转给 ' + toName : '记一笔'}}</text>
+      <view class="sheet-close" bindtap="onCloseSheet">取消</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">
+        <text>给谁</text>
+      </view>
+      <scroll-view class="pick-scroll" scroll-x>
+        <view class="pick-row">
+          <view
+            class="pick {{toOpenid === item.openid ? 'pick-on' : ''}}"
+            wx:for="{{targets}}"
+            wx:key="openid"
+            data-openid="{{item.openid}}"
+            bindtap="onPickTo"
+          >
+            <ui-avatar size="64" name="{{item.nickName}}" url="{{item.avatarUrl}}" />
+            <text class="pick-name">{{item.nickName}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="field">
+      <view class="score-field">
+        <input
+          class="score-field-input figure"
+          type="number"
+          value="{{scoreInput}}"
+          maxlength="5"
+          placeholder="0"
+          placeholder-class="placeholder"
+          bindinput="onScoreInput"
+          focus="{{scoreFocus}}"
+        />
+        <text class="score-field-unit">分</text>
+      </view>
+    </view>
+
+    <button class="btn btn-primary {{submitting ? 'btn-disabled' : ''}}" bindtap="onSubmitTransfer">
+      {{submitting ? '提交中…' : (scoreInput ? '记 ' + scoreInput + ' 分' : '记录')}}
+    </button>
+  </view>
+</view>
+
+<view wx:if="{{settingsShow}}">
+  <view class="mask" bindtap="onCloseSettings"></view>
+  <view class="dialog">
+    <view class="sheet-head">
+      <text class="sheet-title">房间</text>
+      <view class="sheet-close" bindtap="onCloseSettings">取消</view>
+    </view>
+
+    <view class="ledger set-list">
+      <view class="ledger-row set-row" hover-class="ledger-hover" bindtap="onTapInvite">
+        <text class="set-title">邀请好友</text>
+        <view class="set-arrow"></view>
+      </view>
+      <view class="ledger-row set-row" hover-class="ledger-hover" bindtap="onTapExport">
+        <text class="set-title">导出记录</text>
+        <view class="set-arrow"></view>
+      </view>
+    </view>
+
+    <block wx:if="{{isCreator}}">
+      <view class="ledger set-list">
+        <view
+          wx:if="{{!isClosed}}"
+          class="ledger-row set-row"
+          hover-class="ledger-hover"
+          bindtap="onOpenMembers"
+        >
+          <text class="set-title">成员管理</text>
+          <view class="set-arrow"></view>
+        </view>
+        <view class="ledger-row set-row" hover-class="ledger-hover" bindtap="onTapClose">
+          <text class="set-title">结束房间</text>
+          <view class="set-arrow"></view>
+        </view>
+        <view
+          class="ledger-row set-row"
+          hover-class="{{isClosed ? 'ledger-hover' : 'none'}}"
+          bindtap="onTapDelete"
+        >
+          <text class="set-title set-danger">删除房间</text>
+          <view class="set-arrow"></view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+
+<view wx:if="{{memberShow}}">
+  <view class="mask" bindtap="onCloseMembers"></view>
+  <view class="dialog">
+    <view class="sheet-head">
+      <text class="sheet-title">成员</text>
+      <view class="sheet-close" bindtap="onCloseMembers">取消</view>
+    </view>
+
+    <scroll-view class="mm-list" scroll-y>
+      <view class="mm-row" wx:for="{{members}}" wx:key="openid">
+        <ui-avatar class="mm-av" size="72" name="{{item.nickName}}" url="{{item.avatarUrl}}" />
+        <view class="mm-main">
+          <view class="mm-name-line">
+            <text class="mm-name">{{item.nickName}}</text>
+            <text wx:if="{{item.isMe}}" class="mm-tag">房主</text>
+          </view>
+          <text class="mm-score figure {{item.scoreClass}}">{{item.scoreText}}</text>
+        </view>
+        <view
+          wx:if="{{!item.isMe}}"
+          class="mm-kick"
+          hover-class="tap-dim"
+          data-openid="{{item.openid}}"
+          data-name="{{item.nickName}}"
+          catchtap="onKick"
+        >移出</view>
+      </view>
+    </scroll-view>
+
+    <view class="mm-hint">移出后他不再出现在成员栏，历史流水与分数统计仍保留。</view>
+  </view>
+</view>
+
+<view wx:if="{{leaveShow}}">
+  <view class="mask" bindtap="onCancelLeave"></view>
+  <view class="dialog">
+    <view class="sheet-head">
+      <text class="sheet-title">离开房间</text>
+      <view class="sheet-close" bindtap="onCancelLeave">取消</view>
+    </view>
+
+    <view class="dialog-desc">
+      <view class="dialog-line"><text class="dialog-k">暂时离开</text>：房间继续记分，随时可以再进来。</view>
+      <view wx:if="{{isCreator}}" class="dialog-line"><text class="dialog-k">结束计分</text>：不再接受新记录，流水全部保留。</view>
+      <view wx:else class="dialog-line"><text class="dialog-k">退出房间</text>：从成员中移除，首页不再显示，可用房间号重新加入。</view>
+    </view>
+
+    <button class="btn btn-primary" bindtap="onLeaveKeep">暂时离开</button>
+    <button wx:if="{{isCreator}}" class="btn btn-ghost dialog-danger" bindtap="onLeaveEnd">结束计分并退出</button>
+    <button wx:else class="btn btn-ghost dialog-danger" bindtap="onLeaveQuit">退出房间</button>
+  </view>
+</view>
+
+<view wx:if="{{inviteShow}}">
+  <view class="mask" bindtap="onCloseInvite"></view>
+  <view class="dialog">
+    <view class="sheet-head">
+      <text class="sheet-title">邀请好友</text>
+      <view class="sheet-close" bindtap="onCloseInvite">取消</view>
+    </view>
+
+    <view class="invite-no figure">{{room.roomNo}}</view>
+    <view class="invite-no-label">好友微信扫码可直接进入</view>
+
+    <view wx:if="{{qrFileID}}" class="invite-qr">
+      <image class="invite-qr-img" src="{{qrFileID}}" mode="aspectFit" />
+    </view>
+    <view wx:elif="{{qrLoading}}" class="invite-qr-state">生成中…</view>
+    <view wx:elif="{{qrError}}" class="invite-qr-state">{{qrError}}</view>
+
+    <view class="invite-actions">
+      <button class="btn btn-ghost" bindtap="onCopyRoomNo">复制房间号</button>
+      <button class="btn btn-primary" open-type="share">转发邀请</button>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{confirmShow}}">
+  <view class="mask" bindtap="onConfirmCancel"></view>
+  <view class="dialog">
+    <view class="sheet-head">
+      <text class="sheet-title">{{confirmTitle}}</text>
+    </view>
+
+    <view class="dialog-desc">{{confirmDesc}}</view>
+
+    <button class="btn btn-primary" bindtap="onConfirmCancel">取消</button>
+    <button class="btn btn-ghost dialog-danger" bindtap="onConfirmOk">{{confirmOk}}</button>
+  </view>
+</view>

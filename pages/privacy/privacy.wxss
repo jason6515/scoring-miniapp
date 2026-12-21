@@ -1,0 +1,57 @@
+.pv-head {
+  padding: var(--s3) var(--s1) var(--s4);
+}
+
+.pv-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: -1.2rpx;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.pv-date {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: var(--ink-3);
+}
+
+.pv-card {
+  margin-top: var(--s3);
+}
+
+.pv-h {
+  margin-bottom: var(--s2);
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pv-p {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.pv-strong {
+  color: var(--ink);
+}
+
+.pv-danger-card {
+  background: #fff5f4;
+}
+
+.pv-danger-card .pv-h {
+  color: var(--red);
+}
+
+.pv-foot {
+  margin-top: var(--s6);
+  text-align: center;
+}
+
+.pv-foot-text {
+  font-size: 21rpx;
+  color: var(--ink-4);
+}

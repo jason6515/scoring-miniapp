@@ -1,0 +1,78 @@
+<view class="page-wrap">
+  <view class="pv-head">
+    <view class="pv-title">隐私政策与免责声明</view>
+    <view class="pv-date">生效日期 2026.12.01 · 版本 {{version}}</view>
+  </view>
+
+  <view class="notice">
+    <text class="notice-tag">说明</text>
+    <view class="notice-text">本小程序是「多人共享的记分记录工具」，不是社交产品、不是游戏产品，也不提供任何棋牌、博彩相关内容或功能。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">一、本工具是什么</view>
+    <view class="pv-p">本工具用于朋友之间在娱乐活动（如桌游计分、牌局之外的休闲娱乐、比赛打分等）过程中，记录「甲转给乙多少分」这一客观事件。它只做一件事：把你手动提交的记录原样保存下来，供事后查证与导出。</view>
+    <view class="pv-p">本工具<text class="pv-strong">不具备</text>以下任何功能：自动结算输赢、自动计算谁应向谁支付款项、自动对账、在线支付、充值提现、代收代付、资金分账、房间付费、排行榜、输赢统计。</view>
+    <view class="pv-p">房间的「自动结束」只是停止新增记录并锁定已保存的流水，属于记录归档，不产生任何金额计算。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">二、我们收集哪些信息</view>
+    <view class="pv-p">1. <text class="pv-strong">头像与昵称</text>：仅在你主动点击头像按钮、填写昵称时获取，用于在房间成员栏中区分不同成员。你可以随时修改，也可以只使用文字头像。</view>
+    <view class="pv-p">2. <text class="pv-strong">微信用户标识（openid）</text>：由微信在静默登录时提供，用于判断「你是不是这个房间的成员」，不包含你的手机号、真实姓名或微信好友关系。</view>
+    <view class="pv-p">3. <text class="pv-strong">记分记录</text>：你提交的房间号、成员昵称、转出人、接收人、分数与提交时间。</view>
+    <view class="pv-p pv-strong">我们不会收集：手机号、身份证号、地理位置、通讯录、相册内容、微信聊天内容、支付信息。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">三、信息如何被使用</view>
+    <view class="pv-p">上述信息仅用于：创建与加入房间、在房间内标识成员身份、保存并展示记分流水、导出记录单。</view>
+    <view class="pv-p">我们不会将信息用于广告推送、用户画像、商业分析，也不会向任何第三方出售、出租、共享或公开披露，法律法规另有规定的除外。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">四、信息如何被存储与保护</view>
+    <view class="pv-p">1. 所有数据存储于微信云开发（腾讯云）数据库，位于中国境内。</view>
+    <view class="pv-p">2. 房间数据不会进入任何公开列表、搜索结果或推荐位，只能凭 6 位房间号或好友的邀请卡片进入。房间号只在成员之间传播，我们不会对外公布任何房间。</view>
+    <view class="pv-p">3. 小程序端只能读取记录，不能直接修改分数；所有分数变更都在服务端校验后完成，防止篡改。</view>
+    <view class="pv-p">4. 记分流水一经提交即<text class="pv-strong">不可修改、不可单条删除</text>，如需更正只能再记一笔反方向的记录，以保证记录完整可回溯。这是本工具的核心设计原则。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">五、你对自己数据的权利</view>
+    <view class="pv-p">1. <text class="pv-strong">结束房间</text>：房间创建人可随时结束房间，结束后不再允许新增记录，仅可查看与导出。</view>
+    <view class="pv-p">2. <text class="pv-strong">闲置自动结束</text>：若房间连续 6 小时没有任何新记录，系统会自动结束该房间。效果等同于创建人手动结束：停止新增记录、锁定流水、记录全部保留，<text class="pv-strong">不计算输赢、不生成任何应付金额</text>。该时长为固定规则，不支持修改。</view>
+    <view class="pv-p">3. <text class="pv-strong">删除房间</text>：房间结束之后，创建人可在房间页点击「删除房间」，一次性永久删除该房间的全部成员信息与记分流水，删除后不可恢复。</view>
+    <view class="pv-p">4. <text class="pv-strong">修改身份信息</text>：你可以在首页重新设置头像与昵称，下次进入房间时会同步更新。</view>
+    <view class="pv-p">5. 若你并非房间创建人但希望删除自己在某房间的记录，可联系房间创建人删除整个房间，或通过「我的 → 帮助与反馈」联系我们协助处理。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">六、未成年人保护</view>
+    <view class="pv-p">本工具为记分记录工具，不涉及任何金钱往来。若你是未满 14 周岁的未成年人，请在监护人指导下使用，并由监护人阅读同意本政策。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">七、政策更新</view>
+    <view class="pv-p">本政策可能随功能调整而更新，更新后会在小程序内公布。若涉及信息收集范围的重大变化，会以显著方式提示你再次确认。</view>
+  </view>
+
+  <view class="card pv-card pv-danger-card">
+    <view class="pv-h">八、免责声明（请务必阅读）</view>
+    <view class="pv-p pv-strong">1. 本工具仅为朋友之间娱乐活动的记分记录工具，分数是虚拟的娱乐记录，<text class="pv-strong">不具有任何货币价值</text>，不能折算为人民币或任何财物，不能兑换、转让、提现、抵押。</view>
+    <view class="pv-p pv-strong">2. 禁止将本工具用于任何形式的赌博、变相赌博、赌资结算、筹码记账或其他违法违规活动。一经发现，我们有权停止服务并配合有关部门处理。</view>
+    <view class="pv-p">3. 记录内容由房间成员自行提交，本工具不对记录的真实性、准确性做实质性审核，也不对成员之间因此产生的任何纠纷承担责任。</view>
+    <view class="pv-p">4. 本工具不参与、不介入、不担保任何成员之间的资金往来。任何私下的资金往来与本工具无关。</view>
+    <view class="pv-p">5. 因不可抗力、网络故障、微信平台服务调整等原因导致的数据丢失或服务中断，本工具在合理范围内协助恢复，但不承担赔偿责任。</view>
+    <view class="pv-p">6. 用户应自行确保使用行为符合所在地法律法规。因用户违规使用产生的后果由用户自行承担。</view>
+  </view>
+
+  <view class="card pv-card">
+    <view class="pv-h">九、联系我们</view>
+    <view class="pv-p">如对本政策有疑问，或需要协助删除数据，可通过「我的 → 帮助与反馈」中的客服会话留言，我们会在 15 个工作日内答复。</view>
+  </view>
+
+  <view class="pv-foot">
+    <view class="pv-foot-text">只记录，不结算</view>
+  </view>
+</view>

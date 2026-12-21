@@ -1,0 +1,17 @@
+<view class="tabbar" wx:if="{{!hidden}}">
+  <view class="tab {{selected === 0 ? 'tab-active' : ''}}" data-index="0" bindtap="onSwitch">
+    <view class="ic ic-home">
+      <view class="roof"></view>
+      <view class="body"></view>
+    </view>
+    <text class="tab-text">首页</text>
+  </view>
+
+  <view class="tab {{selected === 1 ? 'tab-active' : ''}}" data-index="1" bindtap="onSwitch">
+    <view class="ic ic-mine">
+      <view class="head"></view>
+      <view class="shoulder"></view>
+    </view>
+    <text class="tab-text">我的</text>
+  </view>
+</view>

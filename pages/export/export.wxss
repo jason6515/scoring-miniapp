@@ -1,0 +1,220 @@
+.ex-page {
+  padding-bottom: calc(210rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 记录单抬头 ---------- */
+.ex-doc {
+  margin-top: var(--s3);
+  padding: var(--s4);
+  background: var(--card);
+  border: 2rpx solid var(--line-2);
+  border-radius: var(--r);
+}
+
+.ex-head {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.ex-title {
+  flex: 1;
+  font-size: 38rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ex-no {
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+  color: var(--ink-4);
+}
+
+.ex-no-fig {
+  font-size: 24rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  color: var(--ink-2);
+}
+
+.ex-rows {
+  margin-top: 24rpx;
+  border-top: 2rpx solid var(--line-2);
+}
+
+.ex-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  border-bottom: 2rpx solid var(--line-2);
+}
+
+.ex-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ex-k {
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-3);
+}
+
+.ex-v {
+  font-size: 23rpx;
+  color: var(--ink-2);
+  letter-spacing: 1rpx;
+}
+
+/* ---------- 列表 ---------- */
+.ex-empty {
+  padding: 44rpx 0;
+  font-size: 23rpx;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 22rpx var(--s4);
+}
+
+.score-avatar {
+  flex: 0 0 auto;
+}
+
+.score-name {
+  flex: 1;
+  font-size: 27rpx;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-val {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+/* ---------- 流水 ---------- */
+.ex-log {
+  display: flex;
+  gap: 18rpx;
+  padding: 22rpx var(--s4);
+}
+
+.ex-log-index {
+  flex: 0 0 auto;
+  min-width: 36rpx;
+  padding-top: 2rpx;
+  font-size: 20rpx;
+  color: var(--ink-4);
+  text-align: right;
+}
+
+.ex-log-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ex-log-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.ex-log-names {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ex-log-score {
+  flex: 0 0 auto;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ex-log-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: var(--ink-4);
+  letter-spacing: 0.5rpx;
+}
+
+/* ---------- 纯文本 ---------- */
+.text-card {
+  padding: 24rpx;
+  background: var(--card);
+  border: 2rpx solid var(--line);
+  border-radius: var(--r);
+}
+
+.text-scroll {
+  height: 540rpx;
+}
+
+.text-body {
+  font-family: "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
+  font-size: 21rpx;
+  line-height: 1.9;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.ex-tip {
+  margin: 26rpx 4rpx 0;
+  font-size: 20rpx;
+  line-height: 1.7;
+  color: var(--ink-4);
+  text-align: center;
+}
+
+/* 离屏画布 */
+.export-canvas {
+  position: fixed;
+  left: -3000rpx;
+  top: 0;
+  width: 750rpx;
+  height: 400rpx;
+}
+
+/* ---------- 底部操作 ---------- */
+.ex-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  gap: 20rpx;
+  padding: 16rpx var(--s4) calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 2rpx solid var(--line-2);
+  backdrop-filter: blur(20rpx);
+}
+
+.ex-actions .btn {
+  flex: 1;
+  height: 88rpx;
+  font-size: 27rpx;
+}

@@ -1,0 +1,115 @@
+<view class="page-wrap ex-page">
+  <view wx:if="{{loading}}" class="state">
+    <view class="spinner"></view>
+    <text>正在汇总记录</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state">
+    <text class="state-title">无法导出</text>
+    <text>{{error}}</text>
+    <button class="btn btn-quiet retry-btn" bindtap="onBack">返回房间</button>
+  </view>
+
+  <block wx:else>
+    <view class="notice">
+      <text class="notice-tag">提示</text>
+      <view class="notice-text">本记录单仅为朋友娱乐记分备查，分数无任何现金价值，不能折算、兑换、结算、变现，禁止用于赌博。</view>
+    </view>
+
+    <!-- 房间信息 -->
+    <view class="ex-doc">
+      <text class="micro">记分记录单</text>
+      <view class="ex-head">
+        <text class="ex-title serif">{{room.roomName}}</text>
+        <view class="chip {{room.statusClass}}">
+          <view class="chip-dot"></view>
+          <text>{{room.statusText}}</text>
+        </view>
+      </view>
+      <view class="ex-no">NO. <text class="ex-no-fig figure">{{room.roomNo}}</text></view>
+
+      <view class="ex-rows">
+        <view class="ex-row">
+          <text class="ex-k">创建时间</text>
+          <text class="ex-v figure">{{room.createTimeText}}</text>
+        </view>
+        <view wx:if="{{room.closeTimeText}}" class="ex-row">
+          <text class="ex-k">结束时间</text>
+          <text class="ex-v figure">{{room.closeTimeText}}</text>
+        </view>
+        <view wx:if="{{room.closeReasonText}}" class="ex-row">
+          <text class="ex-k">结束方式</text>
+          <text class="ex-v">{{room.closeReasonText}}</text>
+        </view>
+        <view class="ex-row">
+          <text class="ex-k">成员 / 流水</text>
+          <text class="ex-v figure">{{members.length}} / {{logs.length}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成员最终分数 -->
+    <view class="sec-title">
+      <text>成员最终分数</text>
+      <text class="sec-count">{{members.length}} 人</text>
+      <view class="sec-rule"></view>
+    </view>
+    <view class="ledger">
+      <view wx:if="{{members.length === 0}}" class="ex-empty">暂无成员</view>
+      <view class="ledger-row score-row" wx:for="{{members}}" wx:key="_id">
+        <ui-avatar class="score-avatar" size="64" name="{{item.nickName}}" url="{{item.avatarUrl}}" />
+        <text class="score-name">{{item.nickName}}</text>
+        <text class="score-val figure {{item.scoreClass}}">{{item.scoreText}}</text>
+      </view>
+    </view>
+
+    <!-- 流水明细 -->
+    <view class="sec-title">
+      <text>流水明细</text>
+      <text wx:if="{{logs.length}}" class="sec-count">{{logs.length}} 条</text>
+      <view class="sec-rule"></view>
+    </view>
+    <view wx:if="{{logs.length === 0}}" class="empty">
+      <text class="empty-title">暂无流水</text>
+      <text class="empty-desc">房间里还没有任何记分记录</text>
+    </view>
+    <view wx:else class="ledger">
+      <view class="ledger-row ex-log" wx:for="{{logs}}" wx:key="_id">
+        <text class="ex-log-index figure">{{item.index}}</text>
+        <view class="ex-log-body">
+          <view class="ex-log-main">
+            <text class="ex-log-names">{{item.fromName}} → {{item.toName}}</text>
+            <text class="ex-log-score figure">{{item.score}}</text>
+          </view>
+          <view class="ex-log-sub">
+            <text class="figure">{{item.timeText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 纯文本 -->
+    <view class="sec-title">
+      <text>纯文本记录单</text>
+      <view class="sec-rule"></view>
+    </view>
+    <view class="text-card">
+      <scroll-view class="text-scroll" scroll-y>
+        <text class="text-body">{{summaryText}}</text>
+      </scroll-view>
+    </view>
+
+    <view class="ex-tip">以上内容可一键复制为纯文本，或保存为图片存档</view>
+  </block>
+
+  <!-- 画布（离屏，用于生成图片） -->
+  <canvas type="2d" id="exportCanvas" class="export-canvas"></canvas>
+</view>
+
+<!-- 底部操作 -->
+<view wx:if="{{!loading && !error}}" class="ex-actions">
+  <button class="btn btn-ghost" bindtap="onCopyAll">复制文本</button>
+  <button class="btn btn-primary {{savingImage ? 'btn-disabled' : ''}}" bindtap="onSaveImage">
+    {{savingImage ? '生成中…' : '保存为图片'}}
+  </button>
+</view>

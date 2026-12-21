@@ -1,0 +1,157 @@
+<view class="page-wrap tab-page">
+  <view class="hero">
+    <text class="hero-date">{{dateText}}</text>
+    <view class="hero-title">记分本</view>
+  </view>
+
+  <view class="panel-ink create" bindtap="onTapCreate" hover-class="panel-ink-hover">
+    <view class="create-main">
+      <text class="create-title">创建记分房间</text>
+      <text class="create-desc">6 位房间号 · 闲置 6 小时自动结束</text>
+    </view>
+    <view class="create-plus">{{creating ? '···' : '＋'}}</view>
+  </view>
+
+  <view class="card join-card">
+    <view class="join-row">
+      <input
+        class="join-input figure"
+        type="number"
+        value="{{roomNoInput}}"
+        maxlength="6"
+        placeholder="输入 6 位房间号"
+        placeholder-class="join-placeholder"
+        bindinput="onRoomNoInput"
+        confirm-type="done"
+        bindconfirm="onTapJoin"
+      />
+      <view class="join-btn {{roomNoInput.length === 6 ? 'join-btn-on' : ''}}" bindtap="onTapJoin">
+        {{joining ? '加入中' : '加入'}}
+      </view>
+    </view>
+    <view class="join-scan" bindtap="onTapScan" hover-class="row-hover">
+      <view class="scan-ic"></view>
+      <text>扫一扫，直接进入好友的房间</text>
+    </view>
+  </view>
+
+  <view class="sec-title">
+    <text>我的房间</text>
+    <text class="sec-count">{{counts.all}} 间</text>
+  </view>
+
+  <view class="seg">
+    <view
+      class="seg-item {{filter === item.key ? 'seg-on' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="key"
+      data-f="{{item.key}}"
+      bindtap="onTapFilter"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{roomsLoading}}" class="state">
+    <view class="spinner"></view>
+  </view>
+
+  <view wx:elif="{{roomsError}}" class="state">
+    <text class="state-title">加载失败</text>
+    <text>{{roomsError}}</text>
+    <button class="btn btn-quiet retry-btn" bindtap="onRetryRooms">重新加载</button>
+  </view>
+
+  <view wx:elif="{{rooms.length === 0}}" class="empty">
+    <text class="empty-title">{{emptyTitle}}</text>
+    <text class="empty-desc">{{emptyDesc}}</text>
+  </view>
+
+  <block wx:else>
+    <view id="rooms" class="ledger">
+      <view
+        class="ledger-row room-row"
+        wx:for="{{rooms}}"
+        wx:key="roomId"
+        data-roomid="{{item.roomId}}"
+        bindtap="onTapRoom"
+        hover-class="ledger-hover"
+      >
+        <view class="room-main">
+          <view class="room-top">
+            <text class="room-name">{{item.roomName}}</text>
+            <view class="chip {{item.statusClass}}">
+              <view class="chip-dot"></view>
+              <text>{{item.statusText}}</text>
+            </view>
+          </view>
+          <view class="room-meta">
+            <text class="figure">{{item.roomNo}}</text>
+            <text class="room-sep">·</text>
+            <text>{{item.timeText}}</text>
+          </view>
+        </view>
+        <text class="room-score figure {{item.scoreClass}}">{{item.scoreText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{paging}}" class="pager">
+      <view class="pager-btn {{page <= 1 ? 'pager-off' : ''}}" data-page="{{page - 1}}" bindtap="onTapPage">上一页</view>
+      <text class="pager-info figure">{{page}} / {{pageCount}}</text>
+      <view class="pager-btn {{page >= pageCount ? 'pager-off' : ''}}" data-page="{{page + 1}}" bindtap="onTapPage">下一页</view>
+    </view>
+  </block>
+
+  <view class="foot">
+    <text>分数无现金价值，仅作记录 · 不提供任何资金流转</text>
+    <view class="foot-links">
+      <text bindtap="onTapHelp">使用说明</text>
+      <text class="foot-split">·</text>
+      <text bindtap="onTapPrivacy">隐私政策</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{createShow}}">
+  <view class="mask" bindtap="onCloseCreate"></view>
+  <view class="dialog">
+    <view class="sheet-head">
+      <text class="sheet-title">新建房间</text>
+      <view class="sheet-close" bindtap="onCloseCreate">取消</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label"><text>房间名称</text></view>
+      <input
+        class="field-input"
+        value="{{roomNameInput}}"
+        maxlength="20"
+        placeholder="好友记分房"
+        placeholder-class="placeholder"
+        bindinput="onRoomNameInput"
+      />
+    </view>
+
+    <button class="btn btn-primary {{creating ? 'btn-disabled' : ''}}" bindtap="onCreateConfirm">
+      {{creating ? '创建中…' : '创建房间'}}
+    </button>
+  </view>
+</view>
+
+<view wx:if="{{consentShow}}">
+  <view class="mask" catchtap="noop"></view>
+  <view class="dialog">
+    <view class="sheet-head">
+      <text class="sheet-title">使用前请阅读</text>
+    </view>
+
+    <scroll-view class="consent-body" scroll-y>
+      <view class="consent-p">本小程序是多人共享的记分记录工具，只保存「谁转给谁多少分」的原始记录，不会自动结算输赢，也不会计算谁应付多少钱。</view>
+      <view class="consent-p">分数仅为娱乐记录，不具备任何货币属性，不可充值、不可提现、不可转让、不可兑换任何财物，禁止用于赌博。</view>
+      <view class="consent-p">房间连续 6 小时没有新记录时会自动结束记分，这是记录归档，不是输赢结算。</view>
+      <view class="consent-p">仅在你主动设置时获取头像与昵称，用于房间内区分成员；不收集手机号、位置等个人信息。</view>
+      <view class="consent-p">记录一经提交不可修改、不可删除，如需更正再记一笔反方向的分数即可。</view>
+    </scroll-view>
+
+    <button class="btn btn-primary" bindtap="onAgreeConsent">同意并继续</button>
+    <view class="consent-link" bindtap="onTapPrivacy">查看完整隐私政策</view>
+  </view>
+</view>

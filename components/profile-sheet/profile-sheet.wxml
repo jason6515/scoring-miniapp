@@ -1,0 +1,34 @@
+<view wx:if="{{show}}">
+  <view class="mask" bindtap="onClose"></view>
+  <view class="dialog ps-sheet" style="top: calc(50% - {{kbShift}}px)">
+    <view class="sheet-head">
+      <text class="sheet-title">我的资料</text>
+      <view class="sheet-close" bindtap="onClose">取消</view>
+    </view>
+
+    <view class="ps-avatar">
+      <ui-avatar class="ps-avatar-img" size="176" name="{{nickName}}" url="{{avatarUrl}}" />
+      <button class="ps-avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar"></button>
+    </view>
+    <text class="ps-avatar-tip">点击头像更换</text>
+
+    <view class="ps-field">
+      <input
+        class="field-input ps-nick"
+        type="nickname"
+        value="{{nickName}}"
+        maxlength="12"
+        placeholder="昵称"
+        placeholder-class="placeholder"
+        bindinput="onNickInput"
+        bindblur="onNickInput"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="ps-error">{{error}}</view>
+
+    <button class="btn btn-primary {{uploading ? 'btn-disabled' : ''}}" bindtap="onSave">
+      {{uploading ? '保存中…' : confirmText}}
+    </button>
+  </view>
+</view>

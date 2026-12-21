@@ -1,0 +1,58 @@
+.dialog.ps-sheet {
+  padding: var(--s4) var(--s4) var(--s3);
+}
+
+.ps-avatar {
+  position: relative;
+  width: 176rpx;
+  height: 176rpx;
+  margin: var(--s2) auto 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* 固定组件宿主的尺寸，头像才不会被拉成椭圆 */
+.ps-avatar-img {
+  display: block;
+  width: 176rpx;
+  height: 176rpx;
+}
+
+.ps-avatar-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  opacity: 0;
+}
+
+.ps-avatar-btn::after {
+  border: none;
+}
+
+.ps-avatar-tip {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.ps-field {
+  margin: var(--s3) 0 var(--s2);
+}
+
+.ps-nick {
+  text-align: center;
+}
+
+.ps-error {
+  margin-bottom: var(--s3);
+  font-size: 23rpx;
+  text-align: center;
+  color: var(--red);
+}
