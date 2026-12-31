@@ -1,0 +1,4 @@
+# 文本按内容自动识别，脚本按平台固定换行
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
