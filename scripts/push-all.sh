@@ -55,3 +55,6 @@ if [ "$#" -gt 0 ]; then
 else
   git push all
 fi
+
+# 刷新本地记录（origin/main、gitee/main、all/main），避免 git status 仍显示 ahead
+git fetch --all --prune --quiet || true
